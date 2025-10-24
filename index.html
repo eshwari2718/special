@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖 A Special Letter for You 💖</title>
+<style>
+  @keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  body {
+    margin: 0;
+    height: 100vh;
+    font-family: "Comic Sans MS", cursive;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: linear-gradient(270deg, #ffd6e8, #ffb6c1, #ffc1cc, #ff99cc);
+    background-size: 600% 600%;
+    animation: gradientMove 10s ease infinite;
+  }
+
+  /* Floating hearts */
+  .floating-heart {
+    position: absolute;
+    bottom: -20px;
+    color: rgba(255, 255, 255, 0.8);
+    animation: floatUp 8s linear infinite;
+    font-size: 20px;
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.8));
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(0.8); opacity: 1; }
+    100% { transform: translateY(-110vh) scale(1.2); opacity: 0; }
+  }
+
+  /* Small top heart */
+  .heart {
+    position: relative;
+    width: 120px;
+    height: 110px;
+    transform: rotate(-45deg);
+    background-color: #ff3366;
+    animation: beat 1.2s infinite;
+    box-shadow: 0 0 40px rgba(255, 51, 102, 0.6);
+    margin-bottom: 30px;
+  }
+  .heart::before,
+  .heart::after {
+    content: "";
+    position: absolute;
+    width: 120px;
+    height: 110px;
+    background-color: #ff3366;
+    border-radius: 50%;
+  }
+  .heart::before { top: -60px; left: 0; }
+  .heart::after { left: 60px; top: 0; }
+  @keyframes beat {
+    0%,100% { transform: scale(1) rotate(-45deg); }
+    50% { transform: scale(1.2) rotate(-45deg); }
+  }
+
+  /* Envelope */
+  .envelope {
+    position: relative;
+    width: 290px;
+    height: 180px;
+    background: #fff0f5;
+    border: 3px solid #ff8bb0;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(255, 105, 180, 0.35);
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.5s ease;
+  }
+  .envelope:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 50px rgba(255, 102, 153, 0.6);
+  }
+
+  .flap {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, #ffb6c1, #ff8cb5);
+    clip-path: polygon(0 0, 50% 60%, 100% 0);
+    transition: transform 0.5s ease;
+    transform-origin: top;
+  }
+
+  .letter {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    border-radius: 10px;
+    transition: all 0.6s ease;
+    overflow: hidden;
+    opacity: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .envelope.open .flap { transform: rotateX(180deg); }
+  .envelope.open .letter { top: 0; opacity: 1; }
+
+  /* Slides */
+  .slides {
+    display: flex;
+    width: 400%;
+    height: 100%;
+    transition: transform 0.7s ease-in-out;
+  }
+  .slide {
+    flex: 1 0 100%;
+    text-align: center;
+    color: #ff4d88;
+    padding: 10px;
+    box-sizing: border-box;
+    font-size: 0.85rem;
+    line-height: 1.2;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeIn 0.8s forwards;
+  }
+  @keyframes fadeIn {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .slide h2 {
+    font-size: 1rem;
+    margin-bottom: 5px;
+    background: linear-gradient(90deg, #ff4d88, #ff80ab);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 182, 193, 0.8);
+    border: none;
+    color: white;
+    font-size: 1.3rem;
+    padding: 8px 12px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background 0.3s;
+    box-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
+  }
+  .nav-btn:hover { background: rgba(255, 105, 180, 1); }
+  .prev { left: 8px; }
+  .next { right: 8px; }
+
+  /* Open Me Box */
+  .open-box {
+    width: 90px;
+    height: 90px;
+    background: #ffb6c1;
+    border: 2px dashed #ff4d88;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #ff4d88;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin: 0 auto;
+    transition: all 0.3s ease;
+  }
+  .open-box:hover {
+    background: #ff80ab;
+    color: white;
+  }
+
+  /* Big Heart Overlay */
+  .big-heart-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(255, 182, 193, 0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+  }
+
+  .big-heart {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    background-color: #ff3366;
+    transform: rotate(-45deg);
+    animation: beat 1.2s infinite;
+    box-shadow: 0 0 60px rgba(255, 51, 102, 0.8);
+    border-radius: 50% 50% 50% 50% / 50% 50% 50% 50%; /* makes a heart-like curve */
+    clip-path: polygon(
+        50% 0%,
+        100% 35%,
+        80% 100%,
+        50% 85%,
+        20% 100%,
+        0% 35%
+    ); /* simple heart shape without extra circles */
+}
+
+/* Remove the ::before and ::after pseudo-elements entirely */
+.big-heart::before,
+.big-heart::after {
+    content: none;
+}
+
+
+  .love-text {
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 2rem;
+    text-shadow: 0 0 15px #fff;
+    line-height: 1.2;
+}
+
+
+  @keyframes fadeInText {
+    0% { opacity: 0; transform: translate(-50%, -50%) rotate(45deg) scale(0.8); }
+    100% { opacity: 1; transform: translate(-50%, -50%) rotate(45deg) scale(1); }
+  }
+
+  @media (max-width: 600px) {
+    .love-text { font-size: 1.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="heart"></div>
+
+<div class="envelope" onclick="toggleLetter()">
+  <div class="flap"></div>
+  <div class="letter">
+    <div class="slides" id="slides">
+      <div class="slide">
+        <h2>💌 My Special One 💌</h2>
+        <p style="font-size: 0.75rem;">You are the reason behind my smile every day.<br>
+        Your laughter makes my world brighter 🌸</p>
+      </div>
+      <div class="slide">
+        <h2>🌷 You Mean Everything 🌷</h2>
+        <p>Every moment with you feels like pure magic.<br>
+        I'm endlessly grateful for your love 💞</p>
+      </div>
+      <div class="slide">
+        <h2>💖 Forever Yours 💖</h2>
+        <p>No matter where life takes us,<br>
+        my heart will always find yours 💫</p>
+      </div>
+      <div class="slide">
+        <h2>🎁 A Little Surprise 🎁</h2>
+        <div class="open-box" onclick="openBigHeart(event)">Open Me 💝</div>
+      </div>
+    </div>
+    <button class="nav-btn prev" onclick="prevSlide(event)">❮</button>
+    <button class="nav-btn next" onclick="nextSlide(event)">❯</button>
+  </div>
+</div>
+
+<div class="big-heart-overlay" id="bigHeartOverlay" onclick="closeBigHeart()">
+  <div class="big-heart">
+    <div class="love-text">I<br>LOVE<br>YOU 💕</div>
+  </div>
+</div>
+
+<script>
+  function toggleLetter() {
+    document.querySelector('.envelope').classList.toggle('open');
+  }
+
+  function createHearts() {
+    const heart = document.createElement('div');
+    heart.classList.add('floating-heart');
+    heart.innerHTML = Math.random() > 0.5 ? '💖' : '✨';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.fontSize = Math.random() * 15 + 15 + 'px';
+    heart.style.animationDuration = Math.random() * 3 + 5 + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 8000);
+  }
+  setInterval(createHearts, 600);
+
+  let currentSlide = 0;
+  const slides = document.getElementById('slides');
+  const totalSlides = slides.children.length;
+
+  function nextSlide(e) {
+    e.stopPropagation();
+    currentSlide = (currentSlide + 1) % totalSlides;
+    updateSlide();
+  }
+  function prevSlide(e) {
+    e.stopPropagation();
+    currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+    updateSlide();
+  }
+  function updateSlide() {
+    slides.style.transform = `translateX(-${currentSlide * 100}%)`;
+  }
+
+  let startX = 0;
+  slides.addEventListener('touchstart', e => startX = e.touches[0].clientX);
+  slides.addEventListener('touchend', e => {
+    let endX = e.changedTouches[0].clientX;
+    if (startX - endX > 50) nextSlide(e);
+    else if (endX - startX > 50) prevSlide(e);
+  });
+
+  function openBigHeart(e) {
+    e.stopPropagation();
+    document.getElementById('bigHeartOverlay').style.display = 'flex';
+  }
+  function closeBigHeart() {
+    document.getElementById('bigHeartOverlay').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
